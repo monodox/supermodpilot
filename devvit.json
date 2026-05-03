@@ -1,0 +1,85 @@
+{
+  "name": "supermodpilot",
+  "post": {
+    "dir": "public",
+    "entrypoints": {
+      "default": {
+        "entry": "index.html",
+        "height": "tall"
+      }
+    }
+  },
+  "server": {
+    "entry": "index.js"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Mop comments",
+        "description": "Remove this comment and all child comments. This might take a few seconds to run.",
+        "forUserType": "moderator",
+        "location": [
+          "comment"
+        ],
+        "endpoint": "/internal/menu/mop-comments"
+      },
+      {
+        "label": "SuperModPilot: Scan post",
+        "description": "Run AI analysis on this post to detect spam, toxicity, or rule violations.",
+        "forUserType": "moderator",
+        "location": [
+          "post"
+        ],
+        "endpoint": "/internal/menu/scan-post"
+      },
+      {
+        "label": "SuperModPilot: Scan comment",
+        "description": "Run AI analysis on this comment to detect spam, toxicity, or rule violations.",
+        "forUserType": "moderator",
+        "location": [
+          "comment"
+        ],
+        "endpoint": "/internal/menu/scan-comment"
+      },
+      {
+        "label": "SuperModPilot: Settings",
+        "description": "Configure SuperModPilot thresholds, API keys, and feature toggles.",
+        "forUserType": "moderator",
+        "location": [
+          "subreddit"
+        ],
+        "endpoint": "/internal/menu/supermod-settings"
+      }
+    ]
+  },
+  "forms": {
+    "mopForm": "/internal/form/mop-submit",
+    "scanResultForm": "/internal/form/scan-action",
+    "settingsForm": "/internal/form/settings-submit"
+  },
+  "triggers": {
+    "onPostCreate": "/internal/triggers/post-create",
+    "onCommentSubmit": "/internal/triggers/comment-submit"
+  },
+  "scheduler": {
+    "tasks": {
+      "modQueueSweep": {
+        "endpoint": "/internal/scheduler/mod-queue-sweep",
+        "cron": "*/15 * * * *"
+      }
+    }
+  },
+  "permissions": {
+    "http": {
+      "enable": true,
+      "domains": [
+        "api.openai.com"
+      ]
+    },
+    "reddit": {
+      "enable": true,
+      "scope": "moderator"
+    },
+    "redis": true
+  }
+}

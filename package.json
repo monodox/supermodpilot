@@ -1,0 +1,20 @@
+{
+  "name": "supermodpilot",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "devvit dev"
+  },
+  "dependencies": {
+    "@devvit/web": "0.12.22"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  },
+  "overrides": {
+    "protobufjs": "7.5.5"
+  },
+  "license": "BSD-3-Clause"
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SuperModPilot Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <h1 class="logo">🛡️ SuperModPilot</h1>
+        <span class="badge" id="queue-badge">0</span>
+      </div>
+      <div class="header-right">
+        <span class="status-dot" id="api-status"></span>
+        <span class="status-label" id="api-label">Checking...</span>
+        <button class="btn btn-ghost" onclick="refreshAll()">↻ Refresh</button>
+      </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-queue">—</div>
+        <div class="stat-label">In Queue</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-sweep">—</div>
+        <div class="stat-label">Last Sweep</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-triggers">—</div>
+        <div class="stat-label">Triggers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-auto-remove">—</div>
+        <div class="stat-label">Auto-Remove ≥</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-auto-report">—</div>
+        <div class="stat-label">Auto-Report ≥</div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="queue" onclick="switchTab('queue')">
+        🚩 Mod Queue
+      </button>
+      <button class="tab" data-tab="history" onclick="switchTab('history')">
+        📋 Scan History
+      </button>
+    </nav>
+
+    <!-- Queue Tab -->
+    <section class="tab-content active" id="tab-queue">
+      <div class="queue-header">
+        <h2>Flagged Items</h2>
+        <div class="queue-actions">
+          <select id="queue-filter" onchange="filterQueue()">
+            <option value="all">All Scores</option>
+            <option value="high">High (80+)</option>
+            <option value="medium">Medium (40-79)</option>
+          </select>
+        </div>
+      </div>
+      <div class="queue-list" id="queue-list">
+        <div class="empty-state">
+          <div class="empty-icon">✅</div>
+          <p>No flagged items in the queue</p>
+          <p class="empty-sub">Items flagged by triggers and sweeps will appear here</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- History Tab -->
+    <section class="tab-content" id="tab-history">
+      <div class="queue-header">
+        <h2>Recent Scans</h2>
+      </div>
+      <div class="queue-list" id="history-list">
+        <div class="empty-state">
+          <div class="empty-icon">📋</div>
+          <p>No scan history yet</p>
+          <p class="empty-sub">Scans from triggers, sweeps, and manual actions will appear here</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
